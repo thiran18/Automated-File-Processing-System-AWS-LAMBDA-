@@ -1,6 +1,4 @@
-# Project screenshots
-
-Add your own AWS console and application screenshots here before publishing the repository.
+# Project screenshots.
 
 Suggested filenames:
 
@@ -15,4 +13,4 @@ Suggested filenames:
 - `09-file-details.png`
 - `10-cloudwatch-alarm.png`
 
-Do not include screenshots that expose access keys, secret keys, private SSH keys, session tokens, or other credentials.
+
