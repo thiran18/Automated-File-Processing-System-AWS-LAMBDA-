@@ -421,7 +421,7 @@ Automated-File-Processing-System (AWS-LAMBDA) Project1 (without couting letters 
 │   ├── template/
 │   │     └──index.html
 │   └── app.py
-└── evidence/
+└── Images/
     └── AWS console and dashboard screenshots
 ```
 
