@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AWS File Processing Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #1e293b;
+        }
+
+        .status {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #e2e8f0;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AWS File Processing Dashboard</h1>
+
+    <p>Automated S3 and Lambda File Processing</p>
+
+    <p class="status">● Application Online</p>
+
+    <h2>Processed Files</h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if files %}
+
+    <table>
+
+        <tr>
+            <th>File Name</th>
+            <th>Size (KB)</th>
+            <th>Last Modified</th>
+            <th>Action</th>
+        </tr>
+
+        {% for file in files %}
+
+        <tr>
+            <td>{{ file.name }}</td>
+
+            <td>{{ file.size }}</td>
+
+            <td>{{ file.modified }}</td>
+
+            <td>
+                <a href="/download/{{ file.key }}">
+                    Download
+                </a>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+        <p>No processed files found.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
