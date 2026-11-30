@@ -414,7 +414,7 @@ SUCCESS
 ## 6. Repository structure
 
 ```text
-aws-automated-file-processing/
+Automated-File-Processing-System (AWS-LAMBDA) Project1 (without couting letters and words)/
 ├── README.md
 ├── lambda_function.py
 ├── src/
