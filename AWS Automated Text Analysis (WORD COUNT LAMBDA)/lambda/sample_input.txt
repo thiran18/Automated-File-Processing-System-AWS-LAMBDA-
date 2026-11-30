@@ -1,0 +1,2 @@
+AWS Lambda processes text files automatically.
+Amazon S3 stores uploaded files and processed results.

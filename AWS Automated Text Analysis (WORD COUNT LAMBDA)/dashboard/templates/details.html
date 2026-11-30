@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Analysis Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="detail-page">
+        <a class="back-link" href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+        <section class="detail-card">
+            <p class="eyebrow">PROCESSED RESULT</p>
+            <h1>File Analysis Details</h1>
+            <p class="meta"><strong>Result:</strong> {{ filename }}</p>
+            <p class="meta"><strong>Source:</strong> {{ item.get('source_file', 'N/A') }}</p>
+            <p class="meta"><strong>Processed At:</strong> {{ item.get('processed_at', 'N/A') }}</p>
+
+            {% set analysis = item.get('analysis', {}) %}
+            <div class="detail-stats">
+                <div><span>Total Words</span><strong>{{ analysis.get('total_words', 0) }}</strong></div>
+                <div><span>Total Characters</span><strong>{{ analysis.get('total_characters', 0) }}</strong></div>
+                <div><span>Total Letters</span><strong>{{ analysis.get('total_letters', 0) }}</strong></div>
+                <div><span>Total Lines</span><strong>{{ analysis.get('total_lines', 0) }}</strong></div>
+            </div>
+
+            <h2>Word Frequency</h2>
+            {% set frequency = analysis.get('word_frequency', {}) %}
+            {% if frequency %}
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Word</th><th>Frequency</th></tr></thead>
+                    <tbody>
+                    {% for word, count in frequency|dictsort %}
+                        <tr><td>{{ word }}</td><td>{{ count }}</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <p class="muted">No words were found in this file.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Text Analysis Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <header class="hero">
+            <p class="eyebrow">AWS AUTOMATED FILE PROCESSING</p>
+            <h1>AWS Text Analysis Dashboard</h1>
+            <p>Automated text processing using Amazon S3 and AWS Lambda</p>
+        </header>
+
+        {% if error_message %}
+        <div class="alert">{{ error_message }}</div>
+        {% endif %}
+
+        <section class="stats" aria-label="Processing summary">
+            <article class="stat-card">
+                <span>Total Processed Files</span>
+                <strong>{{ totals.files }}</strong>
+            </article>
+            <article class="stat-card">
+                <span>Total Words</span>
+                <strong>{{ totals.words }}</strong>
+            </article>
+            <article class="stat-card">
+                <span>Total Characters</span>
+                <strong>{{ totals.characters }}</strong>
+            </article>
+            <article class="stat-card">
+                <span>Total Letters</span>
+                <strong>{{ totals.letters }}</strong>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">S3 OUTPUT BUCKET</p>
+                    <h2>Processed Files</h2>
+                </div>
+                <span class="count-pill">{{ results|length }} files</span>
+            </div>
+
+            {% if results %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Filename</th>
+                            <th>Words</th>
+                            <th>Characters</th>
+                            <th>Letters</th>
+                            <th>Lines</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for item in results %}
+                        <tr>
+                            <td class="filename">{{ item.filename }}</td>
+                            <td>{{ item.total_words }}</td>
+                            <td>{{ item.total_characters }}</td>
+                            <td>{{ item.total_letters }}</td>
+                            <td>{{ item.total_lines }}</td>
+                            <td><a class="view-link" href="{{ url_for('file_details', key=item.key) }}">View Details</a></td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <h3>No processed files yet</h3>
+                <p>Upload a <code>.txt</code> file to the input bucket's <code>incoming/</code> folder.</p>
+            </div>
+            {% endif %}
+        </section>
+
+        <footer>Built with Amazon S3 · AWS Lambda · EC2 · Flask · Nginx · CloudWatch</footer>
+    </main>
+</body>
+</html>
