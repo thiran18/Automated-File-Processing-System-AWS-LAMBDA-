@@ -388,8 +388,6 @@ curl http://127.0.0.1:5000/
 # Check Nginx errors
 sudo tail -f /var/log/nginx/error.log
 
-/*Check dashboard output
-tail -f ~/aws-automated-text-analysis/dashboard/app.log*/
 ```
 
 ## Security notes
