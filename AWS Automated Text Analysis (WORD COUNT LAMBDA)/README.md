@@ -68,7 +68,7 @@ aws-automated-text-analysis/
 │
 ├── lambda/
 │   ├── lambda_function.py
-│   └── requirements.txt
+│   └── sample_input.txt
 │
 ├── dashboard/
 │   ├── app.py
