@@ -418,7 +418,8 @@ Automated-File-Processing-System (AWS-LAMBDA) Project1 (without couting letters 
 ├── README.md
 ├── lambda_function.py
 ├── src/
-│   ├── index.html
+│   ├── template/
+│   │     └──index.html
 │   └── app.py
 └── evidence/
     └── AWS console and dashboard screenshots
